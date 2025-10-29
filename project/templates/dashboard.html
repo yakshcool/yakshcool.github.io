@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 2rem;">
+    <h1>Welcome to Your Dashboard!</h1>
+    <p>Hello, {{ session.username }}! Your unique heritage ID is: <strong>{{ session.unique_id }}</strong></p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+        <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <h3>👤 Your Profile</h3>
+            <p>Update your personal information and upload a photo.</p>
+            <a href="{{ url_for('profile') }}" style="display: inline-block; background: #667eea; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; margin-top: 1rem;">
+                Update Profile
+            </a>
+        </div>
+
+        <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <h3>🔍 Find Family</h3>
+            <p>Search for family members using their unique heritage IDs.</p>
+            <a href="{{ url_for('search') }}" style="display: inline-block; background: #667eea; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; margin-top: 1rem;">
+                Search Members
+            </a>
+        </div>
+
+        <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <h3>🌳 Family Tree</h3>
+            <p>View and manage your family connections.</p>
+            <a href="{{ url_for('search') }}" style="display: inline-block; background: #667eea; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; margin-top: 1rem;">
+                View Tree
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

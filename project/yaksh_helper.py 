@@ -1,0 +1,19 @@
+import os
+from flask import redirect, render_template, request, session
+from functools import wraps
+
+def yaksh104(yaksh105, yaksh106=400):
+    def yaksh107(yaksh108):
+        for yaksh109, yaksh110 in [("-", "--"), (" ", "-"), ("_", "__"), ("?", "~q"),
+                         ("%", "~p"), ("#", "~h"), ("/", "~s"), ("\"", "''")]:
+            yaksh108 = yaksh108.replace(yaksh109, yaksh110)
+        return yaksh108
+    return render_template("apology.html", top=yaksh106, bottom=yaksh107(yaksh105)), yaksh106
+
+def yaksh111(yaksh112):
+    @wraps(yaksh112)
+    def yaksh113(*yaksh114, **yaksh115):
+        if session.get("yaksh8") is None:
+            return redirect("/login")
+        return yaksh112(*yaksh114, **yaksh115)
+    return yaksh113

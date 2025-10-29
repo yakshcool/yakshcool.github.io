@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="yaksh79">
+    <div class="yaksh80" style="max-width: 600px;">
+        <h2>Find Family Members</h2>
+
+        <div class="profile-header" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+            <p><strong>Your Unique Heritage ID:</strong> <span style="font-family: monospace; font-size: 1.2em; color: #667eea;">{{ session.unique_id }}</span></p>
+            <p style="color: #6c757d; font-size: 0.9em; margin: 5px 0 0 0;">
+                Share this ID with family members so they can find and connect with you.
+            </p>
+        </div>
+
+        <form method="POST" class="yaksh85">
+            <div class="yaksh81">
+                <label for="unique_id">Enter Family Member's Unique ID</label>
+                <input type="text"
+                       id="unique_id"
+                       name="unique_id"
+                       class="form-control"
+                       placeholder="e.g., A1B2C3D4"
+                       required
+                       style="font-family: monospace; text-transform: uppercase;"
+                       pattern="[A-Z0-9]{8}"
+                       title="Enter an 8-character unique ID (letters and numbers only)">
+                <small style="color: #6c757d; font-size: 0.875rem;">
+                    Enter the 8-character unique ID of the family member you want to find
+                </small>
+            </div>
+            <button type="submit" class="yaksh77">Search for Family Member</button>
+        </form>
+
+        {% if found_user %}
+            <div class="yaksh86" style="margin-top: 30px;">
+                <h3>Family Member Found! 🎉</h3>
+                <div class="yaksh87">
+                    {% if found_user.photo_path %}
+                        <img src="{{ url_for('static', filename='uploads/' + found_user.photo_path) }}"
+                             alt="{{ found_user.full_name }}"
+                             class="yaksh88">
+                    {% else %}
+                        <div class="yaksh89">No Photo</div>
+                    {% endif %}
+                    <div class="yaksh90">
+                        <p><strong>Name:</strong> {{ found_user.full_name or 'Not provided' }}</p>
+                        <p><strong>Username:</strong> {{ found_user.username }}</p>
+                        <p><strong>Unique ID:</strong> {{ found_user.unique_id }}</p>
+                        {% if found_user.birth_place %}
+                            <p><strong>Birth Place:</strong> {{ found_user.birth_place }}</p>
+                        {% endif %}
+                        <div style="margin-top: 20px;">
+                            <a href="{{ url_for('connect', unique_id=found_user.unique_id) }}" class="yaksh77">
+                                Connect as Family
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% elif request.method == 'POST' %}
+            <div class="yaksh91" style="margin-top: 20px;">
+                ❌ No family member found with that unique ID. Please check the ID and try again.
+            </div>
+        {% endif %}
+
+        <!-- Instructions -->
+        <div class="project-description" style="margin-top: 40px;">
+            <h3>How to Connect with Family</h3>
+            <ol style="text-align: left; color: #555; line-height: 1.6;">
+                <li><strong>Get the unique ID</strong> from your family member</li>
+                <li><strong>Enter the ID</strong> in the search box above</li>
+                <li><strong>Click "Connect as Family"</strong> when you find them</li>
+                <li><strong>Choose the relationship</strong> (ancestor or descendant)</li>
+                <li><strong>Complete the connection</strong> to add them to your family tree</li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}
